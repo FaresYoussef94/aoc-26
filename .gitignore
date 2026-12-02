@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Advent of Code asks people not to publish their inputs or puzzle text.
+puzzles/*/input.txt
+puzzles/*/question.md
