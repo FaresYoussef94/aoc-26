@@ -1,4 +1,4 @@
-"""Command line entry point: `aoc pull <day>` and `aoc solve <day>`."""
+"""Command line entry point: `aoc pull <day>`, `aoc solve <day>` and `aoc readme`."""
 
 import argparse
 import os
@@ -8,6 +8,7 @@ from pathlib import Path
 from aoc_cli import AocCliError
 from aoc_cli.client import fetch_puzzle_input, fetch_puzzle_page, load_session_token
 from aoc_cli.parsing import extract_question_markdown, extract_sample_input
+from aoc_cli.results import collect_day_results, render_results_markdown, update_readme_results
 from aoc_cli.runner import ALL_PARTS, run_day
 from aoc_cli.scaffold import create_solution_file, puzzle_directory_path
 
@@ -67,6 +68,8 @@ def build_argument_parser(default_year: int) -> argparse.ArgumentParser:
     solve_parser.add_argument("--year", type=int, default=default_year, help=year_help)
     solve_parser.add_argument("--sample", action="store_true", help="use sample.txt instead of input.txt")
     solve_parser.add_argument("--part", type=int, choices=ALL_PARTS, help="run only this part")
+
+    subcommand_parsers.add_parser("readme", help="time every day on input.txt and rewrite the timing table in README.md")
     return argument_parser
 
 
@@ -118,6 +121,17 @@ def solve_command(project_root: Path, day: int, use_sample: bool, part: int | No
         print(result_line, flush=True)
 
 
+def readme_command(project_root: Path) -> None:
+    all_days = range(FIRST_DAY, LAST_DAY + 1)
+    day_results = collect_day_results(project_root, all_days)
+    results_markdown = render_results_markdown(project_root, day_results)
+    readme_path = project_root / "README.md"
+    was_changed = update_readme_results(readme_path, results_markdown)
+    note = "" if was_changed else "results unchanged"
+    action = "wrote" if was_changed else "skipped"
+    report_file_action(action, readme_path, project_root, note)
+
+
 def main(argv: list[str] | None = None) -> int:
     try:
         default_year = read_default_year()
@@ -127,8 +141,10 @@ def main(argv: list[str] | None = None) -> int:
         project_root = find_project_root(current_directory)
         if arguments.command == "pull":
             pull_command(project_root, arguments.year, arguments.day, arguments.force)
-        else:
+        elif arguments.command == "solve":
             solve_command(project_root, arguments.day, arguments.sample, arguments.part)
+        else:
+            readme_command(project_root)
     except AocCliError as cli_error:
         print(f"error: {cli_error}", file=sys.stderr)
         return 1

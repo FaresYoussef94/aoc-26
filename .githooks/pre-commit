@@ -1,0 +1,8 @@
+#!/bin/sh
+# Re-run every day's solution and stage the refreshed results table in README.md.
+# Enable once per clone with: git config core.hooksPath .githooks
+set -e
+repository_root=$(git rev-parse --show-toplevel)
+cd "$repository_root"
+uv run --quiet aoc readme
+git add README.md

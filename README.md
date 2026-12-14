@@ -2,10 +2,37 @@
 
 Small personal CLI for Advent of Code 2026: download a day's puzzle, scaffold a solution, run it.
 
+## Results
+
+Run time of each part on my input, from a single run. Parts marked ❌ are not done yet. This table is
+rewritten by `aoc readme`, which the pre-commit hook runs on every commit.
+
+<!-- results:start -->
+Done: 8 of 24 parts.
+
+| Day | Part 1 | Part 2 |
+| :---: | :---: | :---: |
+| [Day 1](./solutions/day_01.py) | `383.4µs` | `341.7µs` |
+| [Day 2](./solutions/day_02.py) | `181.4µs` | `168.4µs` |
+| [Day 3](./solutions/day_03.py) | `3.1ms` | `686.3ms` |
+| [Day 4](./solutions/day_04.py) | `5.3ms` | `3.9s` |
+| [Day 5](./solutions/day_05.py) | ❌ not done | ❌ not done |
+| Day 6 | ❌ not done | ❌ not done |
+| Day 7 | ❌ not done | ❌ not done |
+| Day 8 | ❌ not done | ❌ not done |
+| Day 9 | ❌ not done | ❌ not done |
+| Day 10 | ❌ not done | ❌ not done |
+| Day 11 | ❌ not done | ❌ not done |
+| Day 12 | ❌ not done | ❌ not done |
+
+**Total: 4.6s**
+<!-- results:end -->
+
 ## Setup
 
 ```sh
 uv sync
+git config core.hooksPath .githooks   # enables the pre-commit hook that updates the results table
 ```
 
 Session token: log in at https://adventofcode.com, open browser devtools, and copy the value of the
@@ -27,6 +54,7 @@ uv run aoc pull 3 --force    # also re-download input.txt (solution files are ne
 uv run aoc solve 3           # run solve_1 / solve_2 on input.txt
 uv run aoc solve 3 --sample  # run on sample.txt
 uv run aoc solve 3 --part 2  # run one part only
+uv run aoc readme            # time every day on input.txt and rewrite the README timing table
 ```
 
 Days are 1-12. The year defaults to 2026; override with `--year` or `AOC_YEAR`. `aoc` works from any
