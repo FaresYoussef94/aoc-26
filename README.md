@@ -8,15 +8,15 @@ Run time of each part on my input, from a single run. Parts marked ❌ are not d
 rewritten by `aoc readme`, which the pre-commit hook runs on every commit.
 
 <!-- results:start -->
-Done: 8 of 24 parts.
+Done: 10 of 24 parts.
 
 | Day | Part 1 | Part 2 |
 | :---: | :---: | :---: |
-| [Day 1](./solutions/day_01.py) | `383.4µs` | `341.7µs` |
-| [Day 2](./solutions/day_02.py) | `181.4µs` | `168.4µs` |
-| [Day 3](./solutions/day_03.py) | `3.1ms` | `686.3ms` |
-| [Day 4](./solutions/day_04.py) | `5.3ms` | `3.9s` |
-| [Day 5](./solutions/day_05.py) | ❌ not done | ❌ not done |
+| [Day 1](./solutions/day_01.py) | `379.1µs` | `352.8µs` |
+| [Day 2](./solutions/day_02.py) | `175.9µs` | `164.3µs` |
+| [Day 3](./solutions/day_03.py) | `3.1ms` | `410.1ms` |
+| [Day 4](./solutions/day_04.py) | `5.2ms` | `4.0s` |
+| [Day 5](./solutions/day_05.py) | `364.2µs` | `29.2ms` |
 | Day 6 | ❌ not done | ❌ not done |
 | Day 7 | ❌ not done | ❌ not done |
 | Day 8 | ❌ not done | ❌ not done |
@@ -25,7 +25,7 @@ Done: 8 of 24 parts.
 | Day 11 | ❌ not done | ❌ not done |
 | Day 12 | ❌ not done | ❌ not done |
 
-**Total: 4.6s**
+**Total: 4.4s**
 <!-- results:end -->
 
 ## Setup
